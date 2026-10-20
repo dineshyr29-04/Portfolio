@@ -48,7 +48,7 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
               className="collage-card"
               layoutId={sharedId('card', project)}
               transition={{ type: 'spring', stiffness: 340, damping: 32 }}
-              style={{ borderRadius: 6 }}
+              style={{ borderRadius: 10 }}
             >
               <span className="card-meta">
                 <span className="card-index">

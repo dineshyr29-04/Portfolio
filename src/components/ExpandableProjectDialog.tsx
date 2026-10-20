@@ -80,6 +80,7 @@ export default function ExpandableProjectDialog({
       <motion.div
         ref={dialogRef}
         className="project-dialog"
+        data-lenis-prevent
         role="dialog"
         aria-modal="true"
         aria-labelledby={labelledBy}
@@ -90,7 +91,7 @@ export default function ExpandableProjectDialog({
             ? { duration: 0 }
             : { type: 'spring', stiffness: 340, damping: 32 }
         }
-        style={{ borderRadius: 6 }}
+        style={{ borderRadius: 10 }}
       >
         {children}
       </motion.div>
