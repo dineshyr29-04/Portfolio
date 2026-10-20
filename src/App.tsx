@@ -14,6 +14,7 @@ import TechnicalSkills from './components/TechnicalSkills';
 import Achievements from './components/Achievements';
 import Experience from './components/Experience';
 import PageMotion from './components/PageMotion';
+import SmoothScroll from './components/SmoothScroll';
 import OptionWheel from './components/OptionWheel';
 import MobileNavigation from './components/MobileNavigation';
 import useReveal from './hooks/useReveal';
@@ -154,6 +155,7 @@ export default function App() {
     <>
       <Analytics />
       <PageMotion />
+      <SmoothScroll />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -216,9 +218,14 @@ export default function App() {
                 From HTTP traffic and service boundaries to the interfaces
                 people use.
               </p>
-              <a className="primary-link" href="#work">
-                Explore my work <ArrowDown size={17} />
-              </a>
+              <div className="hero-actions">
+                <a className="primary-link" href="#work">
+                  Explore my work <ArrowDown size={17} />
+                </a>
+                <a className="text-link" href="#contact">
+                  Let’s talk <ArrowUpRight size={16} />
+                </a>
+              </div>
             </div>
             <div className="hero-index" aria-label="Areas of interest">
               <span className="micro-label">WHERE MY INTERESTS MEET</span>

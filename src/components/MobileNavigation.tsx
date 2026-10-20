@@ -59,6 +59,7 @@ export default function MobileNavigation({ items }: { items: string[] }) {
         ref={dialogRef}
         id="mobile-navigation"
         className="mobile-menu"
+        data-lenis-prevent
         aria-labelledby="mobile-menu-title"
         onClose={() => setOpen(false)}
         onClick={event => {
