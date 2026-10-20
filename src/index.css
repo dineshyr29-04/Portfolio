@@ -4,18 +4,20 @@
   --blue-hover: #1d4ed8;
   --navy: #0b1736;
   --navy-hover: #12264e;
-  --page: #f5f8ff;
-  --surface: #ffffff;
+  --page: #f3f1eb;
+  --surface: #fcfbf8;
+  --section-blue: #ebf0f5;
+  --section-sage: #edf1e9;
   --light-blue: #dbeafe;
-  --muted: #64748b;
+  --muted: #586779;
   /* Slightly stronger for small text on the tinted page background. */
-  --text-secondary: #627289;
-  --border: #dce5f2;
+  --text-secondary: #586779;
+  --border: #d1d9dc;
   --on-dark: #ffffff;
   --muted-on-dark: #c4d1e8;
   --accent-on-dark: #93c5fd;
   --border-on-dark: #30456b;
-  --header-surface: rgba(245, 248, 255, 0.96);
+  --header-surface: #f3f1eb;
   --dialog-shadow: rgba(11, 23, 54, 0.2);
   --dialog-backdrop: rgba(11, 23, 54, 0.72);
   --card-shadow: rgba(37, 99, 235, 0.07);

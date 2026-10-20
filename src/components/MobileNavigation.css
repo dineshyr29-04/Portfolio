@@ -23,6 +23,7 @@
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 23px;
+  border-bottom: 1px solid var(--border);
 }
 .mobile-menu-heading .micro-label {
   font-size: 9px;
@@ -47,6 +48,7 @@
 .mobile-menu-links {
   display: grid;
   gap: 5px;
+  padding-top: 15px;
 }
 .mobile-menu-links a {
   display: grid;
@@ -56,7 +58,7 @@
   min-height: 55px;
   padding: 12px;
   border: 1px solid transparent;
-  border-radius: 5px;
+  border-radius: 8px;
   font-size: 18px;
   letter-spacing: -0.3px;
 }

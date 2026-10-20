@@ -14,9 +14,9 @@
 .navigation a::after {
   content: '';
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  bottom: 5px;
+  left: 11px;
+  right: 11px;
   height: 1px;
   background: var(--blue);
   transform: scaleX(0);
@@ -25,6 +25,10 @@
 }
 .navigation a[aria-current='location'] {
   color: var(--blue);
+  background: var(--light-blue);
+}
+.navigation a:hover {
+  background: var(--section-blue);
 }
 .navigation a[aria-current='location']::after,
 .navigation a:hover::after,

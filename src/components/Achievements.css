@@ -1,6 +1,6 @@
 .achievements-section {
   padding: 80px 0;
-  background: var(--surface);
+  background: var(--section-sage);
   border-top: 1px solid var(--border);
 }
 .achievements-layout {
