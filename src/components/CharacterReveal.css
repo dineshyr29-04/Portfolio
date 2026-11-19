@@ -1,0 +1,35 @@
+.character-reveal-word {
+  display: inline-block;
+}
+.character-reveal-copy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  user-select: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-character {
+    opacity: clamp(
+      0.24,
+      calc(
+        (
+            var(--character-progress, 1) * (var(--character-count) + 3) -
+              var(--character-index)
+          ) *
+          0.32
+      ),
+      1
+    );
+  }
+}
+@media print {
+  .reveal-character {
+    opacity: 1;
+  }
+}
