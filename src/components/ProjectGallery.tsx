@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import ExpandableProjectDialog from './ExpandableProjectDialog';
@@ -15,20 +15,73 @@ type Project = {
   featured?: boolean;
 };
 
+type FilterKey = 'all' | 'systems' | 'web' | 'ml';
+
+const FILTERS: { key: FilterKey; label: string }[] = [
+  { key: 'all', label: 'All' },
+  { key: 'systems', label: 'Systems' },
+  { key: 'web', label: 'Web & Events' },
+  { key: 'ml', label: 'ML & IoT' },
+];
+
+function matchesFilter(project: Project, filter: FilterKey): boolean {
+  if (filter === 'all') return true;
+  const hay = `${project.category} ${project.stack}`.toLowerCase();
+  if (filter === 'systems') return hay.includes('rust') || hay.includes('distributed');
+  if (filter === 'web') return hay.includes('hackathon') || hay.includes('website');
+  return hay.includes('machine learning') || hay.includes('iot') || hay.includes('sensor');
+}
+
 export default function ProjectGallery({ projects }: { projects: Project[] }) {
   const [active, setActive] = useState<Project | null>(null);
+  const [filter, setFilter] = useState<FilterKey>('all');
   const close = useCallback(() => setActive(null), []);
+
+  useEffect(() => {
+    function onOpenProject(event: Event) {
+      const name = (event as CustomEvent<string>).detail;
+      const found = projects.find(p => p.name === name);
+      if (found) {
+        setFilter('all');
+        setActive(found);
+      }
+    }
+    window.addEventListener('portfolio:open-project', onOpenProject);
+    return () =>
+      window.removeEventListener('portfolio:open-project', onOpenProject);
+  }, [projects]);
+
+  const visibleProjects = useMemo(
+    () => projects.filter(p => matchesFilter(p, filter)),
+    [projects, filter]
+  );
 
   return (
     <>
       <div className="gallery-guide">
-        <span>PROJECT INDEX / {String(projects.length).padStart(2, '0')}</span>
+        <div className="gallery-filters" role="group" aria-label="Filter projects">
+          {FILTERS.map(item => {
+            const count = projects.filter(p => matchesFilter(p, item.key)).length;
+            return (
+              <button
+                key={item.key}
+                type="button"
+                className={`gallery-filter-btn${filter === item.key ? ' is-active' : ''}`}
+                aria-pressed={filter === item.key}
+                onClick={() => setFilter(item.key)}
+              >
+                {item.label}
+                <span>{String(count).padStart(2, '0')}</span>
+              </button>
+            );
+          })}
+        </div>
         <span>
           Select a project to look inside <ArrowUpRight size={13} />
         </span>
       </div>
       <div className="project-collage">
-        {projects.map((project, index) => (
+        {visibleProjects.map((project, index) => (
           <article
             className={`collage-item${project.featured ? ' collage-item--featured' : ''}`}
             key={project.name}

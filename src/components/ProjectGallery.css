@@ -3,11 +3,48 @@
   justify-content: space-between;
   gap: 24px;
   align-items: center;
+  flex-wrap: wrap;
   border-top: 1px solid var(--border);
   padding: 18px 0 27px;
   font: 10px var(--font-mono);
   color: var(--muted);
   letter-spacing: 0.4px;
+}
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gallery-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font: 11px var(--font-mono);
+  color: var(--navy);
+  transition:
+    border-color var(--motion-fast) var(--ease),
+    background var(--motion-fast) var(--ease),
+    color var(--motion-fast) var(--ease);
+}
+.gallery-filter-btn span {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+.gallery-filter-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.gallery-filter-btn.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--on-dark);
+}
+.gallery-filter-btn.is-active span {
+  color: var(--accent-on-dark);
 }
 .gallery-guide > span:last-child {
   display: flex;
@@ -404,13 +441,14 @@
 }
 @media (max-width: 650px) {
   .gallery-guide {
-    font-size: 8px;
+    font-size: 11px;
+    flex-wrap: wrap;
     align-items: start;
-    line-height: 1.8;
-    gap: 24px;
+    line-height: 1.6;
+    gap: 10px 20px;
   }
   .gallery-guide > span:last-child {
-    max-width: 155px;
+    max-width: none;
   }
   .project-collage {
     grid-template-columns: 1fr;
@@ -449,7 +487,7 @@
   .card-details-label {
     justify-content: space-between;
     width: 100%;
-    font-size: 10px;
+    font-size: 11px;
     gap: 6px;
   }
   .collage-item--featured .collage-card {
