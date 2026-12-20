@@ -5,8 +5,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  Command,
   Copy,
   Download,
+  Grid,
 } from 'lucide-react';
 import './portfolio.css';
 import ProjectGallery from './components/ProjectGallery';
@@ -17,6 +19,8 @@ import PageMotion from './components/PageMotion';
 import SmoothScroll from './components/SmoothScroll';
 import OptionWheel from './components/OptionWheel';
 import MobileNavigation from './components/MobileNavigation';
+import SystemInspector from './components/SystemInspector';
+import CommandPalette from './components/CommandPalette';
 import useReveal from './hooks/useReveal';
 import './motion.css';
 import {
@@ -33,12 +37,51 @@ export default function App() {
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>(
     'idle'
   );
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [blueprint, setBlueprint] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const selected = focuses[focus];
+
   useEffect(() => {
     if (copyState === 'idle') return;
     const timer = window.setTimeout(() => setCopyState('idle'), 3000);
     return () => window.clearTimeout(timer);
   }, [copyState]);
+
+  useEffect(() => {
+    document.documentElement.dataset.blueprint = blueprint ? 'true' : 'false';
+    return () => {
+      delete document.documentElement.dataset.blueprint;
+    };
+  }, [blueprint]);
+
+  useEffect(() => {
+    function onScroll() {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      setScrollProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+    }
+    function onKeyDown(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen(prev => !prev);
+      } else if (
+        e.shiftKey &&
+        e.key.toLowerCase() === 'b' &&
+        !['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)
+      ) {
+        setBlueprint(prev => !prev);
+      }
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, []);
+
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(email);
@@ -52,6 +95,12 @@ export default function App() {
       <Analytics />
       <PageMotion />
       <SmoothScroll />
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        blueprint={blueprint}
+        onToggleBlueprint={() => setBlueprint(prev => !prev)}
+      />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -71,15 +120,42 @@ export default function App() {
             </a>
           ))}
         </nav>
-        <a
-          className="header-resume"
-          href="/resume.pdf"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Résumé <ArrowUpRight size={15} />
-        </a>
+        <div className="header-utilities">
+          <button
+            type="button"
+            className={`header-tool-btn${blueprint ? ' is-active' : ''}`}
+            onClick={() => setBlueprint(prev => !prev)}
+            aria-pressed={blueprint}
+            title="Toggle architectural blueprint overlay (Shift + B)"
+          >
+            <Grid size={14} aria-hidden="true" />
+            <span>Blueprint</span>
+          </button>
+          <button
+            type="button"
+            className="header-tool-btn"
+            onClick={() => setPaletteOpen(true)}
+            aria-label="Open command palette"
+            title="Command palette (Ctrl/Cmd + K)"
+          >
+            <Command size={13} aria-hidden="true" />
+            <span>K</span>
+          </button>
+          <a
+            className="header-resume"
+            href="/resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Résumé <ArrowUpRight size={15} />
+          </a>
+        </div>
         <MobileNavigation items={navigation} />
+        <div
+          className="header-scroll-bar"
+          aria-hidden="true"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+        />
       </header>
       <main id="main">
         <section
@@ -105,38 +181,41 @@ export default function App() {
             </span>
           </h1>
           <div className="hero-bottom">
-            <div className="hero-description">
-              <p>
-                I’m Dinesh. I build with Rust, explore distributed systems, and
-                develop full-stack applications.
-              </p>
-              <p className="muted">
-                From HTTP traffic and service boundaries to the interfaces
-                people use.
-              </p>
-              <div className="hero-actions">
-                <a className="primary-link" href="#work">
-                  Explore my work <ArrowDown size={17} />
-                </a>
-                <a className="text-link" href="#contact">
-                  Let’s talk <ArrowUpRight size={16} />
-                </a>
+            <div className="hero-left-col">
+              <div className="hero-description">
+                <p>
+                  I’m Dinesh. I build with Rust, explore distributed systems,
+                  and develop full-stack applications.
+                </p>
+                <p className="muted">
+                  From HTTP traffic and service boundaries to the interfaces
+                  people use.
+                </p>
+                <div className="hero-actions">
+                  <a className="primary-link" href="#work">
+                    Explore my work <ArrowDown size={17} />
+                  </a>
+                  <a className="text-link" href="#contact">
+                    Let’s talk <ArrowUpRight size={16} />
+                  </a>
+                </div>
+              </div>
+              <div className="hero-index" aria-label="Areas of interest">
+                <span className="micro-label">WHERE MY INTERESTS MEET</span>
+                {[
+                  'Systems & architecture',
+                  'C / C++ / Rust & Linux',
+                  'AI & automation',
+                ].map((name, i) => (
+                  <a key={name} href="#approach" onClick={() => setFocus(i)}>
+                    <span>0{i + 1}</span>
+                    {name}
+                    <ArrowUpRight size={15} />
+                  </a>
+                ))}
               </div>
             </div>
-            <div className="hero-index" aria-label="Areas of interest">
-              <span className="micro-label">WHERE MY INTERESTS MEET</span>
-              {[
-                'Systems & architecture',
-                'C / C++ / Rust & Linux',
-                'AI & automation',
-              ].map((name, i) => (
-                <a key={name} href="#approach" onClick={() => setFocus(i)}>
-                  <span>0{i + 1}</span>
-                  {name}
-                  <ArrowUpRight size={15} />
-                </a>
-              ))}
-            </div>
+            <SystemInspector />
           </div>
           <div className="hero-footnote">
             <span>SYSTEMS / CODE / AUTOMATION</span>
