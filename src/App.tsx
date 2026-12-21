@@ -40,6 +40,9 @@ export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [blueprint, setBlueprint] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [heroLens, setHeroLens] = useState<'inside' | 'systems' | 'interfaces'>(
+    'inside'
+  );
   const selected = focuses[focus];
 
   useEffect(() => {
@@ -163,59 +166,91 @@ export default function App() {
           id="top"
           aria-labelledby="intro-title"
         >
-          <div className="hero-meta">
-            <span>SOFTWARE ENGINEERING / DINESH A.</span>
-            <span>
-              CHENNAI, INDIA <span className="small-cross">+</span>
-            </span>
-          </div>
-          <h1 id="intro-title">
-            <span className="hero-line">
-              <span>Good software.</span>
-            </span>
-            <span className="hero-line">
-              <span>
-                From the <span className="serif-word">inside</span> out
-                <span className="text-accent">.</span>
+          <div className="hero-spec-frame">
+            <div className="hero-meta">
+              <span className="hero-status-pill">
+                <span className="hero-status-dot" aria-hidden="true" />
+                OPEN TO SYSTEMS & FULL-STACK ROLES
               </span>
-            </span>
-          </h1>
-          <div className="hero-bottom">
-            <div className="hero-left-col">
-              <div className="hero-description">
-                <p>
-                  I’m Dinesh. I build with Rust, explore distributed systems,
-                  and develop full-stack applications.
-                </p>
-                <p className="muted">
-                  From HTTP traffic and service boundaries to the interfaces
-                  people use.
-                </p>
-                <div className="hero-actions">
-                  <a className="primary-link" href="#work">
-                    Explore my work <ArrowDown size={17} />
-                  </a>
-                  <a className="text-link" href="#contact">
-                    Let’s talk <ArrowUpRight size={16} />
-                  </a>
-                </div>
-              </div>
-              <div className="hero-index" aria-label="Areas of interest">
-                <span className="micro-label">WHERE MY INTERESTS MEET</span>
-                {[
-                  'Systems & architecture',
-                  'C / C++ / Rust & Linux',
-                  'AI & automation',
-                ].map((name, i) => (
-                  <a key={name} href="#approach" onClick={() => setFocus(i)}>
-                    <span>0{i + 1}</span>
-                    {name}
-                    <ArrowUpRight size={15} />
-                  </a>
+              <div className="hero-lens-switch" role="group" aria-label="Engineering lens">
+                {(['inside', 'systems', 'interfaces'] as const).map(lens => (
+                  <button
+                    key={lens}
+                    type="button"
+                    className={`hero-lens-btn${heroLens === lens ? ' is-active' : ''}`}
+                    onClick={() => setHeroLens(lens)}
+                    aria-pressed={heroLens === lens}
+                  >
+                    {lens}
+                  </button>
                 ))}
               </div>
+              <span>
+                CHENNAI · UTC+5:30 <span className="small-cross">+</span>
+              </span>
             </div>
-            <SystemInspector />
+            <h1 id="intro-title">
+              <span className="hero-line">
+                <span>Good software.</span>
+              </span>
+              <span className="hero-line">
+                <span>
+                  From the <span className="serif-word">{heroLens}</span> out
+                  <span className="text-accent">.</span>
+                </span>
+              </span>
+            </h1>
+            <div className="hero-bottom">
+              <div className="hero-left-col">
+                <div className="hero-description">
+                  <p>
+                    I’m Dinesh. I build with Rust, explore distributed systems,
+                    and develop full-stack applications.
+                  </p>
+                  <p className="muted">
+                    From HTTP traffic and service boundaries to the interfaces
+                    people use.
+                  </p>
+                  <div className="hero-actions">
+                    <a className="primary-link" href="#work">
+                      Explore my work <ArrowDown size={17} />
+                    </a>
+                    <a className="text-link" href="#contact">
+                      Let’s talk <ArrowUpRight size={16} />
+                    </a>
+                  </div>
+                </div>
+                <div className="hero-telemetry-strip" aria-label="Engineering snapshot">
+                  <div>
+                    <span>SHIPPED</span>
+                    <strong>06+ Projects</strong>
+                  </div>
+                  <div>
+                    <span>CORE STACK</span>
+                    <strong>Rust · C++ · TS</strong>
+                  </div>
+                  <div>
+                    <span>FOCUS</span>
+                    <strong>Systems & Web</strong>
+                  </div>
+                </div>
+                <div className="hero-index" aria-label="Areas of interest">
+                  <span className="micro-label">WHERE MY INTERESTS MEET</span>
+                  {[
+                    'Systems & architecture',
+                    'C / C++ / Rust & Linux',
+                    'AI & automation',
+                  ].map((name, i) => (
+                    <a key={name} href="#approach" onClick={() => setFocus(i)}>
+                      <span>0{i + 1}</span>
+                      {name}
+                      <ArrowUpRight size={15} />
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <SystemInspector />
+            </div>
           </div>
           <div className="hero-footnote">
             <span>SYSTEMS / CODE / AUTOMATION</span>

@@ -159,15 +159,109 @@
   top: 12px;
 }
 .hero {
-  padding-top: 45px;
+  padding-top: 32px;
+}
+.hero-spec-frame {
+  position: relative;
+  padding: 28px 30px 32px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background-color: var(--surface);
+  background-image: radial-gradient(rgba(11, 23, 54, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 .hero-meta {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
   font-size: 11px;
   letter-spacing: 1px;
   color: var(--text-secondary);
+}
+.hero-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--page);
+  color: var(--navy);
+  font-size: 10.5px;
+}
+.hero-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+}
+.hero-lens-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--page);
+}
+.hero-lens-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  transition:
+    background var(--motion-fast) var(--ease),
+    color var(--motion-fast) var(--ease);
+}
+.hero-lens-btn.is-active {
+  background: var(--navy);
+  color: var(--on-dark);
+}
+.hero-telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--page);
+  overflow: hidden;
+}
+.hero-telemetry-strip > div {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.hero-telemetry-strip > div + div {
+  border-left: 1px solid var(--border);
+}
+.hero-telemetry-strip span {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.6px;
+  color: var(--text-secondary);
+}
+.hero-telemetry-strip strong {
+  font-family: 'Manrope', var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--navy);
+}
+@media (max-width: 650px) {
+  .hero-spec-frame {
+    padding: 18px 16px 22px;
+  }
+  .hero-telemetry-strip {
+    grid-template-columns: 1fr;
+  }
+  .hero-telemetry-strip > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
 }
 .small-cross {
   margin-left: 30px;
